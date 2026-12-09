@@ -1338,7 +1338,7 @@
   <div class="card">
     <div style="margin-bottom: 4px;">
       <h3 style="margin: 0;">Producer Production Reports <span class="acc">·</span> Salesforce opportunity stage history</h3>
-      <div class="sub" style="margin-top: 4px;">Per-producer deep dive: tenure, opportunities worked, close ratio, month-over-month production, pace vs. weekly KPI targets, open pipeline and takeaways. Source: Salesforce opportunity stage history for opportunities currently owned by each producer, pulled 11/24/2026. Each stage change counted in the month it happened, once per deal per stage. Avg annual admin sold = admin fees won divided by years since hire.</div>
+      <div class="sub" style="margin-top: 4px;">Per-producer deep dive: tenure, opportunities worked, close ratio, month-over-month production, pace vs. weekly KPI targets, open pipeline and takeaways. Source: Salesforce opportunity stage history for opportunities currently owned by each producer, pulled 11/24/2026. Each stage change counted in the month it happened, once per deal per stage.</div>
     </div>
 
     <!-- SUB-TAB ROW -->
@@ -2474,12 +2474,11 @@ function renderProductionReport(key) {
 
   // Hero stats
   const heroHtml = `
-    <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-bottom: 24px;">
+    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 24px;">
       ${[
         { v: r.hero.tenure, label: r.hero.tenureLabel },
         { v: r.hero.opps, label: 'OPPORTUNITIES WORKED' },
         { v: r.hero.won, label: r.hero.wonLabel },
-        { v: r.hero.avgAdmin, label: 'AVG ANNUAL ADMIN SOLD' },
         { v: r.hero.adminWon, label: 'ADMIN FEES WON' },
         { v: r.hero.closeRatio, label: r.hero.closeRatioLabel }
       ].map(s => `
@@ -2657,7 +2656,7 @@ function renderProductionReport(key) {
     </div>
     ${takeawaysHtml}
     <div style="margin-top: 20px; font-size: 10px; color: var(--gray-500); line-height: 1.5; font-style: italic;">
-      Source: Salesforce opportunity stage history for opportunities currently owned by ${r.name}, pulled 11/24/2026. Each stage change is counted in the month it happened, once per deal per stage. Avg annual admin sold = admin fees won divided by years since hire. ${r.sourceNote}
+      Source: Salesforce opportunity stage history for opportunities currently owned by ${r.name}, pulled 11/24/2026. Each stage change is counted in the month it happened, once per deal per stage. ${r.sourceNote}
     </div>
   `;
 }
