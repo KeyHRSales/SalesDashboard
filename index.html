@@ -2690,15 +2690,22 @@ document.querySelectorAll('.tab').forEach(btn => {
 // ============== PRODUCER LIST ==============
 function buildProducerList() {
   const container = document.getElementById('producer-list');
-  // sort: House first, then producers by % attainment desc
-  const sorted = [...producers].sort((a,b) => {
+
+  // Split: hide terminated/resigned reps with $0 YTD into a drop-down at the bottom.
+  const isTerminatedZero = p => /\((Terminated|Resigned)\)/.test(p.name) && p.ytd === 0;
+  const activeOrProduced = producers.filter(p => !isTerminatedZero(p));
+  const terminatedZero   = producers.filter(isTerminatedZero);
+
+  // sort active: House first, then producers by % attainment desc
+  const sorted = [...activeOrProduced].sort((a,b) => {
     if (a.type === 'house') return -1;
     if (b.type === 'house') return 1;
     const aPct = a.plan ? a.ytd / a.plan : 0;
     const bPct = b.plan ? b.ytd / b.plan : 0;
     return bPct - aPct;
   });
-  container.innerHTML = sorted.map(p => {
+
+  const rowHtml = p => {
     const pct = p.plan ? p.ytd / p.plan : 0;
     const widthPct = Math.min(pct * 100, 100);
     const fillClass = p.type === 'house' ? 'house' : (pct >= 0.5 ? 'red' : '');
@@ -2712,7 +2719,22 @@ function buildProducerList() {
         <div class="producer-amt">${fmt$(p.ytd)}</div>
         <div class="producer-pct ${pctClass}">${pctText}</div>
       </div>`;
-  }).join('');
+  };
+
+  const activeHtml = sorted.map(rowHtml).join('');
+
+  const terminatedHtml = terminatedZero.length ? `
+    <details style="margin-top: 14px; border-top: 1px solid var(--gray-200); padding-top: 14px;">
+      <summary style="cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray-500); font-weight: 700; padding: 6px 0; user-select: none;">
+        Terminated <span style="color: var(--gray-700); margin-left: 6px;">(${terminatedZero.length})</span>
+      </summary>
+      <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 14px;">
+        ${terminatedZero.map(rowHtml).join('')}
+      </div>
+    </details>
+  ` : '';
+
+  container.innerHTML = activeHtml + terminatedHtml;
 }
 function animateProducerBars() {
   setTimeout(() => {
