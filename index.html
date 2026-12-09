@@ -1261,12 +1261,12 @@
 <!-- TABS -->
 <div class="tabs" role="tablist">
   <button class="tab active" data-panel="producers">Producers <span class="badge">9</span></button>
-  <button class="tab" data-panel="production">Production Reports <span class="badge">6</span></button>
   <button class="tab" data-panel="pipeline">90-Day Pipeline <span class="badge">39</span></button>
   <button class="tab" data-panel="forecast">30-Day Forecast <span class="badge">25</span></button>
   <button class="tab" data-panel="analysis">AI Analysis</button>
   <button class="tab" data-panel="weekly">Weekly Snapshot</button>
   <button class="tab" data-panel="variances">Pipeline Variances</button>
+  <button class="tab" data-panel="production">Production Reports <span class="badge">6</span></button>
 </div>
 
 <!-- PANEL: PRODUCERS -->
@@ -1333,28 +1333,6 @@
   </div>
 </section>
 
-<!-- PANEL: PRODUCTION REPORTS -->
-<section class="panel" id="panel-production">
-  <div class="card">
-    <div style="margin-bottom: 4px;">
-      <h3 style="margin: 0;">Producer Production Reports <span class="acc">·</span> Salesforce opportunity stage history</h3>
-      <div class="sub" style="margin-top: 4px;">Per-producer deep dive: tenure, opportunities worked, close ratio, month-over-month production, pace vs. weekly KPI targets, open pipeline and takeaways. Source: Salesforce opportunity stage history for opportunities currently owned by each producer, pulled 11/24/2026. Each stage change counted in the month it happened, once per deal per stage.</div>
-    </div>
-
-    <!-- SUB-TAB ROW -->
-    <div class="filter-row" id="production-subtabs" style="margin-top: 20px; flex-wrap: wrap;">
-      <button class="pill active" data-producer="alicia">Alicia Costoya</button>
-      <button class="pill" data-producer="andy">Andy Songer</button>
-      <button class="pill" data-producer="brandon">Brandon DeBenedet</button>
-      <button class="pill" data-producer="jon">Jon Lightbody</button>
-      <button class="pill" data-producer="marion">Marion Razz</button>
-      <button class="pill" data-producer="michael">Michael Matthews</button>
-    </div>
-
-    <!-- REPORT RENDER TARGET -->
-    <div id="production-report-body" style="margin-top: 24px;"></div>
-  </div>
-</section>
 
 <!-- PANEL: PIPELINE -->
 <section class="panel" id="panel-pipeline">
@@ -2087,6 +2065,29 @@
     </div>
 
     <div class="variance-grid" id="variance-grid"></div>
+  </div>
+</section>
+
+<!-- PANEL: PRODUCTION REPORTS -->
+<section class="panel" id="panel-production">
+  <div class="card">
+    <div style="margin-bottom: 4px;">
+      <h3 style="margin: 0;">Producer Production Reports <span class="acc">·</span> Salesforce opportunity stage history</h3>
+      <div class="sub" style="margin-top: 4px;">Per-producer deep dive: tenure, opportunities worked, close ratio, month-over-month production, pace vs. weekly KPI targets, open pipeline and takeaways. Source: Salesforce opportunity stage history for opportunities currently owned by each producer, pulled 11/24/2026. Each stage change counted in the month it happened, once per deal per stage.</div>
+    </div>
+
+    <!-- SUB-TAB ROW -->
+    <div class="filter-row" id="production-subtabs" style="margin-top: 20px; flex-wrap: wrap;">
+      <button class="pill active" data-producer="alicia">Alicia Costoya</button>
+      <button class="pill" data-producer="andy">Andy Songer</button>
+      <button class="pill" data-producer="brandon">Brandon DeBenedet</button>
+      <button class="pill" data-producer="jon">Jon Lightbody</button>
+      <button class="pill" data-producer="marion">Marion Razz</button>
+      <button class="pill" data-producer="michael">Michael Matthews</button>
+    </div>
+
+    <!-- REPORT RENDER TARGET -->
+    <div id="production-report-body" style="margin-top: 24px;"></div>
   </div>
 </section>
 
