@@ -1266,7 +1266,9 @@
 <!-- TABS -->
 <div class="tabs" role="tablist">
   <button class="tab active" data-panel="producers">Producers <span class="badge">9</span></button>
-  <button class="tab" data-panel="pipeline">Pipeline and Forecast <span class="badge">10</span></button>
+  <button class="tab" data-panel="production">Production Reports <span class="badge">6</span></button>
+  <button class="tab" data-panel="pipeline">90-Day Pipeline <span class="badge">39</span></button>
+  <button class="tab" data-panel="forecast">30-Day Forecast <span class="badge">25</span></button>
   <button class="tab" data-panel="analysis">AI Analysis</button>
   <button class="tab" data-panel="weekly">Weekly Snapshot</button>
   <button class="tab" data-panel="variances">Pipeline Variances</button>
@@ -1336,6 +1338,29 @@
   </div>
 </section>
 
+<!-- PANEL: PRODUCTION REPORTS -->
+<section class="panel" id="panel-production">
+  <div class="card">
+    <div style="margin-bottom: 4px;">
+      <h3 style="margin: 0;">Producer Production Reports <span class="acc">·</span> Salesforce opportunity stage history</h3>
+      <div class="sub" style="margin-top: 4px;">Per-producer deep dive: tenure, opportunities worked, close ratio, month-over-month production, pace vs. weekly KPI targets, open pipeline and takeaways. Source: Salesforce opportunity stage history for opportunities currently owned by each producer, pulled 11/24/2026. Each stage change counted in the month it happened, once per deal per stage. Avg annual admin sold = admin fees won divided by years since hire.</div>
+    </div>
+
+    <!-- SUB-TAB ROW -->
+    <div class="filter-row" id="production-subtabs" style="margin-top: 20px; flex-wrap: wrap;">
+      <button class="pill active" data-producer="alicia">Alicia Costoya</button>
+      <button class="pill" data-producer="andy">Andy Songer</button>
+      <button class="pill" data-producer="brandon">Brandon DeBenedet</button>
+      <button class="pill" data-producer="jon">Jon Lightbody</button>
+      <button class="pill" data-producer="marion">Marion Razz</button>
+      <button class="pill" data-producer="michael">Michael Matthews</button>
+    </div>
+
+    <!-- REPORT RENDER TARGET -->
+    <div id="production-report-body" style="margin-top: 24px;"></div>
+  </div>
+</section>
+
 <!-- PANEL: PIPELINE -->
 <section class="panel" id="panel-pipeline">
   <!-- 90-DAY CLOSING PIPELINE -->
@@ -1377,9 +1402,12 @@
       </table>
     </div>
   </div>
+</section>
 
+<!-- PANEL: 30-DAY FORECAST (January Run Forecast + Closed Won Run List + Data to fix callout) -->
+<section class="panel" id="panel-forecast">
   <!-- DATA TO FIX IN SALESFORCE (from 12/8 forecast reconciliation) -->
-  <div class="card" style="margin-top: 20px; border-left: 4px solid var(--red); background: #FFF8F7;">
+  <div class="card" style="border-left: 4px solid var(--red); background: #FFF8F7;">
     <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); margin-bottom: 8px;">Data to fix in Salesforce <span style="color: var(--gray-500);">· 12/8 reconciliation</span></div>
     <ul style="list-style: none; font-size: 13px; color: var(--gray-900); line-height: 1.85; margin: 0; padding: 0;">
       <li>→ <strong>Tide and Tonic (Jon):</strong> first pay date reads 1/9/2026, likely 1/9/2027. Not counted in January run.</li>
@@ -1480,7 +1508,7 @@
   <div class="card" style="margin-top: 20px;">
     <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
       <div>
-        <h3 style="margin: 0;">Closed Won Run Forecast <span class="acc">·</span> signed deals scheduled to run first payroll by 1/14/27</h3>
+        <h3 style="margin: 0;">Closed Won <span class="acc">·</span> Run List</h3>
         <div class="sub" style="margin-top: 4px;">Stratified by rep · Sourced from Salesforce First Pay Date Schedule (11/27) · Stages: CSA Requested / CSA to Producer / CSA to Client / Closed Won</div>
       </div>
       <div class="var-summary" style="display: flex; gap: 20px;">
@@ -2190,6 +2218,477 @@ window.addEventListener('load', () => {
     animateNumber(el, t, 1400);
   });
 });
+
+
+// ============== PRODUCTION REPORTS (per-producer) ==============
+// Source: Key_HR_Production_Review PDFs, Salesforce opportunity stage history pulled 11/24/2026.
+const productionReports = {
+  alicia: {
+    name: 'Alicia Costoya',
+    role: 'Producer, Miami',
+    hireDate: 'March 2021',
+    dataThrough: 'November 24, 2026',
+    sourceNote: 'Targets use the current weekly KPIs over 47 weeks. History starts October 2021; older stages Qualification and Business Proposal count as IA and RFP. The table counts each move to Closed Won (100 moves on 96 companies). Pace covers 2026 only.',
+    hero: { tenure: '5.7 yrs', tenureLabel: 'TENURE (SINCE MAR 2021)', opps: 472, won: '96', avgAdmin: '$205,380', adminWon: '$1,177,454', closeRatio: '20.3%', closeRatioLabel: 'CLOSE RATIO (96 OF 472 OPPS)', wonLabel: 'CLOSED WON (COMPANIES)' },
+    months: [
+      { period: '2021 (Q4)', ia: 10, rfp: 3, sub: 1, propCust: 0, won: 1, wonFees: '$83,200', lost: 0 },
+      { period: '2022',      ia: 69, rfp: 39, sub: 40, propCust: 13, won: 16, wonFees: '$169,103', lost: 45 },
+      { period: '2023',      ia: 97, rfp: 59, sub: 60, propCust: 41, won: 26, wonFees: '$370,987', lost: 64 },
+      { period: '2024',      ia: 85, rfp: 53, sub: 43, propCust: 39, won: 15, wonFees: '$149,575', lost: 26 },
+      { period: '2025',      ia: 113, rfp: 41, sub: 43, propCust: 37, won: 17, wonFees: '$259,116', lost: 37 },
+      { period: 'Jan 2026',  ia: 15, rfp: 0, sub: 0, propCust: 0, won: 0, wonFees: '', lost: 1 },
+      { period: 'Feb 2026',  ia: 11, rfp: 1, sub: 2, propCust: 1, won: 0, wonFees: '', lost: 4 },
+      { period: 'Mar 2026',  ia: 19, rfp: 4, sub: 12, propCust: 3, won: 8, wonFees: '$40,772', lost: 3 },
+      { period: 'Apr 2026',  ia: 9, rfp: 1, sub: 1, propCust: 4, won: 4, wonFees: '$17,056', lost: 2 },
+      { period: 'May 2026',  ia: 12, rfp: 3, sub: 2, propCust: 1, won: 0, wonFees: '', lost: 0 },
+      { period: 'Jun 2026',  ia: 16, rfp: 10, sub: 7, propCust: 7, won: 0, wonFees: '', lost: 28 },
+      { period: 'Jul 2026',  ia: 10, rfp: 3, sub: 3, propCust: 2, won: 7, wonFees: '$79,274', lost: 0 },
+      { period: 'Aug 2026',  ia: 11, rfp: 7, sub: 7, propCust: 4, won: 2, wonFees: '$30,368', lost: 5 },
+      { period: 'Sep 2026',  ia: 6, rfp: 1, sub: 1, propCust: 2, won: 1, wonFees: '$9,152', lost: 1 },
+      { period: 'Oct 2026',  ia: 5, rfp: 2, sub: 2, propCust: 2, won: 0, wonFees: '', lost: 3 },
+      { period: 'Nov 2026*', ia: 6, rfp: 5, sub: 6, propCust: 2, won: 3, wonFees: '$22,464', lost: 5 },
+      { period: 'Total',     ia: 494, rfp: 232, sub: 230, propCust: 158, won: 100, wonFees: '$1,231,067', lost: 224, isTotal: true }
+    ],
+    pace: [
+      { metric: 'IAs (4)', actual: 120, target: 188, pct: '64%' },
+      { metric: 'RFPs (3)', actual: 37, target: 141, pct: '26%' },
+      { metric: 'Proposals presented (2)', actual: 28, target: 94, pct: '30%' },
+      { metric: 'Closed won (0.5)', actual: 25, target: 23, pct: '109%', green: true }
+    ],
+    yoy: [
+      { metric: 'IAs / RFPs', y2025: '113 / 41', y2026: '120 / 37' },
+      { metric: 'Submitted', y2025: '43', y2026: '43' },
+      { metric: 'Proposals to customer', y2025: '37', y2026: '28' },
+      { metric: 'Closed won', y2025: '17 ($259,116)', y2026: '25 ($199,086)' }
+    ],
+    closedWon: [
+      { name: 'Fire Brigade Restaurant Group', date: 'Dec 2021', amount: '$83,200' },
+      { name: 'Aha Huts LLC', date: 'Feb 2025', amount: '$65,312' },
+      { name: 'B Squared Enterprises, LLC', date: 'Feb 2025', amount: '$62,400' },
+      { name: 'ELJ Investments LLC', date: 'Jul 2026', amount: '$52,650' }
+    ],
+    closedWonLabel: 'LARGEST CLOSED WON DEALS',
+    takeaways: [
+      "Key HR's most consistent closer: 96 companies won since 2021 and 25 wins in 2026, ahead of the closed won target.",
+      "More wins, smaller deals: 2026 wins are up from 17 to 25, but fees are down from $259,116 to $199,086; many are franchise locations.",
+      "IA backlog: 164 of her 177 open deals sit at IA Completed, and 151 open deals have passed close dates."
+    ]
+  },
+
+  andy: {
+    name: 'Andy Songer',
+    role: 'Director of Broker Channels, Nashville',
+    hireDate: 'August 3, 2026',
+    dataThrough: 'November 24, 2026',
+    sourceNote: 'Targets use the current weekly KPIs over 16 weeks. *November 2026 is month to date.',
+    hero: { tenure: '3.7 mo', tenureLabel: 'TENURE (16 WEEKS)', opps: 1, won: '0', avgAdmin: '$0', adminWon: '$0', closeRatio: '0%', closeRatioLabel: 'CLOSE RATIO (0 OF 1 OPPS)', wonLabel: 'CLOSED WON' },
+    months: [
+      { period: 'Aug 2026',  ia: 0, rfp: 0, sub: 0, propCust: 0, won: 0, wonFees: '', lost: 0 },
+      { period: 'Sep 2026',  ia: 0, rfp: 0, sub: 0, propCust: 0, won: 0, wonFees: '', lost: 0 },
+      { period: 'Oct 2026',  ia: 0, rfp: 0, sub: 0, propCust: 0, won: 0, wonFees: '', lost: 0 },
+      { period: 'Nov 2026*', ia: 1, rfp: 1, sub: 1, propCust: 0, won: 0, wonFees: '', lost: 0 },
+      { period: 'Total',     ia: 1, rfp: 1, sub: 1, propCust: 0, won: 0, wonFees: '$0', lost: 0, isTotal: true }
+    ],
+    pace: [
+      { metric: 'IAs (4)', actual: 1, target: 64, pct: '2%' },
+      { metric: 'RFPs (3)', actual: 1, target: 48, pct: '2%' },
+      { metric: 'Proposals presented (2)', actual: 0, target: 32, pct: '0%' },
+      { metric: 'Closed won (0.5)', actual: 0, target: 8, pct: '0%' }
+    ],
+    openPipeline: [
+      { name: 'Smoky Mountain Knife Works, Inc.', detail: 'Submitted, 170 employees, close 12/18/2026', amount: '$121,448' }
+    ],
+    closedWon: [],
+    closedWonLabel: 'CLOSED WON DEALS',
+    takeaways: [
+      "One opportunity in his name: Smoky Mountain Knife Works, entered and moved to Submitted by Carter Rhoden on 11/17.",
+      "Broker work is not credited to him: Huntersville Lodging, tracked as his on Carm's Dashboard, is not under his name in Salesforce.",
+      "KPIs may not fit the role: producer KPIs measure direct selling; a broker-channel role needs measures such as brokers signed and broker-submitted deals."
+    ]
+  },
+
+  brandon: {
+    name: 'Brandon DeBenedet',
+    role: 'In-house Agent, Tampa',
+    hireDate: 'March 2026',
+    dataThrough: 'November 24, 2026',
+    sourceNote: 'Targets use the current weekly KPIs over 38 weeks. Tenure counted from March 1, 2026; earlier records on deals he now owns are excluded. *November 2026 is month to date.',
+    hero: { tenure: '8.8 mo', tenureLabel: 'TENURE (38 WEEKS)', opps: 43, won: '1', avgAdmin: '$80,082', adminWon: '$58,760', closeRatio: '2.3%', closeRatioLabel: 'CLOSE RATIO (1 OF 43 OPPS)', wonLabel: 'CLOSED WON' },
+    months: [
+      { period: 'Mar 2026',  ia: 1, rfp: 1, sub: 1, propCust: 0, won: 0, wonFees: '', lost: 1 },
+      { period: 'Apr 2026',  ia: 1, rfp: 1, sub: 1, propCust: 0, won: 0, wonFees: '', lost: 0 },
+      { period: 'May 2026',  ia: 7, rfp: 2, sub: 2, propCust: 0, won: 0, wonFees: '', lost: 3 },
+      { period: 'Jun 2026',  ia: 6, rfp: 2, sub: 2, propCust: 0, won: 0, wonFees: '', lost: 1 },
+      { period: 'Jul 2026',  ia: 8, rfp: 0, sub: 0, propCust: 2, won: 0, wonFees: '', lost: 0 },
+      { period: 'Aug 2026',  ia: 6, rfp: 4, sub: 4, propCust: 0, won: 0, wonFees: '', lost: 2 },
+      { period: 'Sep 2026',  ia: 6, rfp: 8, sub: 9, propCust: 1, won: 0, wonFees: '', lost: 1 },
+      { period: 'Oct 2026',  ia: 4, rfp: 3, sub: 5, propCust: 0, won: 0, wonFees: '', lost: 4 },
+      { period: 'Nov 2026*', ia: 1, rfp: 2, sub: 2, propCust: 2, won: 1, wonFees: '$58,760', lost: 6 },
+      { period: 'Total',     ia: 40, rfp: 23, sub: 26, propCust: 5, won: 1, wonFees: '$58,760', lost: 18, isTotal: true }
+    ],
+    pace: [
+      { metric: 'IAs (4)', actual: 40, target: 153, pct: '26%' },
+      { metric: 'RFPs (3)', actual: 23, target: 115, pct: '20%' },
+      { metric: 'Proposals presented (2)', actual: 5, target: 77, pct: '6%' },
+      { metric: 'Closed won (0.5)', actual: 1, target: 19, pct: '5%' }
+    ],
+    closedWon: [
+      { name: 'Sun Print Management LLC', date: 'Nov 2026', amount: '$58,760' }
+    ],
+    closedWonLabel: 'CLOSED WON DEALS',
+    largestOpen: [
+      { name: 'Cape May Foods LLC', stage: 'Submitted', amount: '$133,900' },
+      { name: 'Flycast Partners, Inc', stage: 'Proposal to Customer', amount: '$57,395' },
+      { name: 'IAEE', stage: 'Proposal to Producer', amount: '$50,544' },
+      { name: 'Cypress Golf Management', stage: 'Proposal to Producer', amount: '$48,703' }
+    ],
+    largestOpenLabel: 'LARGEST OPEN DEALS (25 OPEN, $348,382)',
+    takeaways: [
+      "Quotes come back but stall: 22 deals reached Proposal to Producer since March, but only 5 were presented to the client.",
+      "Activity is building: IAs rose from 1 a month in March and April to 6 to 8 a month from May to September.",
+      "Pipeline hygiene: 18 of 25 open deals have passed close dates, 15 have no admin fee, and 70% of stage changes on his deals were made by others."
+    ]
+  },
+
+  jon: {
+    name: 'Jon Lightbody',
+    role: 'Sr. Business Development Manager, Orlando',
+    hireDate: 'February 10, 2025',
+    dataThrough: 'November 24, 2026',
+    sourceNote: 'Targets use the current weekly KPIs over 93 weeks. *November 2026 is month to date.',
+    hero: { tenure: '21.5 mo', tenureLabel: 'TENURE (93 WEEKS)', opps: 242, won: '4', avgAdmin: '$126,513', adminWon: '$225,836', closeRatio: '1.7%', closeRatioLabel: 'CLOSE RATIO (4 OF 242 OPPS)', wonLabel: 'CLOSED WON' },
+    months: [
+      { period: 'Feb 2025',  ia: 2, rfp: 0, sub: 1, propCust: 0, won: 0, wonFees: '', lost: 0 },
+      { period: 'Mar 2025',  ia: 7, rfp: 7, sub: 5, propCust: 4, won: 0, wonFees: '', lost: 3 },
+      { period: 'Apr 2025',  ia: 14, rfp: 10, sub: 9, propCust: 1, won: 1, wonFees: '$3,900', lost: 4 },
+      { period: 'May 2025',  ia: 14, rfp: 13, sub: 10, propCust: 7, won: 0, wonFees: '', lost: 11 },
+      { period: 'Jun 2025',  ia: 18, rfp: 19, sub: 16, propCust: 7, won: 0, wonFees: '', lost: 13 },
+      { period: 'Jul 2025',  ia: 26, rfp: 25, sub: 21, propCust: 8, won: 0, wonFees: '', lost: 23 },
+      { period: 'Aug 2025',  ia: 12, rfp: 12, sub: 8, propCust: 2, won: 1, wonFees: '$5,356', lost: 22 },
+      { period: 'Sep 2025',  ia: 15, rfp: 11, sub: 2, propCust: 1, won: 0, wonFees: '', lost: 7 },
+      { period: 'Oct 2025',  ia: 21, rfp: 18, sub: 6, propCust: 0, won: 0, wonFees: '', lost: 9 },
+      { period: 'Nov 2025',  ia: 5, rfp: 4, sub: 1, propCust: 1, won: 1, wonFees: '$212,160', lost: 22 },
+      { period: 'Dec 2025',  ia: 1, rfp: 1, sub: 2, propCust: 1, won: 0, wonFees: '', lost: 4 },
+      { period: 'Jan 2026',  ia: 18, rfp: 16, sub: 3, propCust: 1, won: 0, wonFees: '', lost: 13 },
+      { period: 'Feb 2026',  ia: 6, rfp: 5, sub: 1, propCust: 0, won: 0, wonFees: '', lost: 13 },
+      { period: 'Mar 2026',  ia: 4, rfp: 2, sub: 4, propCust: 1, won: 0, wonFees: '', lost: 5 },
+      { period: 'Apr 2026',  ia: 8, rfp: 7, sub: 5, propCust: 0, won: 0, wonFees: '', lost: 5 },
+      { period: 'May 2026',  ia: 11, rfp: 12, sub: 5, propCust: 0, won: 0, wonFees: '', lost: 11 },
+      { period: 'Jun 2026',  ia: 12, rfp: 9, sub: 10, propCust: 0, won: 0, wonFees: '', lost: 7 },
+      { period: 'Jul 2026',  ia: 20, rfp: 15, sub: 3, propCust: 2, won: 0, wonFees: '', lost: 8 },
+      { period: 'Aug 2026',  ia: 12, rfp: 11, sub: 7, propCust: 1, won: 1, wonFees: '$4,420', lost: 22 },
+      { period: 'Sep 2026',  ia: 10, rfp: 6, sub: 6, propCust: 1, won: 0, wonFees: '', lost: 3 },
+      { period: 'Oct 2026',  ia: 13, rfp: 11, sub: 1, propCust: 2, won: 0, wonFees: '', lost: 2 },
+      { period: 'Nov 2026*', ia: 7, rfp: 5, sub: 4, propCust: 1, won: 0, wonFees: '', lost: 3 },
+      { period: 'Total',     ia: 256, rfp: 219, sub: 130, propCust: 41, won: 4, wonFees: '$225,836', lost: 210, isTotal: true }
+    ],
+    pace: [
+      { metric: 'IAs (4)', actual: 256, target: 372, pct: '69%' },
+      { metric: 'RFPs (3)', actual: 219, target: 279, pct: '78%' },
+      { metric: 'Proposals presented (2)', actual: 41, target: 186, pct: '22%' },
+      { metric: 'Closed won (0.5)', actual: 4, target: 47, pct: '9%' }
+    ],
+    yoy: [
+      { metric: 'IAs / RFPs', y2025: '135 / 120', y2026: '121 / 99' },
+      { metric: 'Submitted', y2025: '81', y2026: '49' },
+      { metric: 'Proposals to customer', y2025: '32', y2026: '9' },
+      { metric: 'Closed won', y2025: '3 ($221,416)', y2026: '1 ($4,420)' }
+    ],
+    yoyHeader: '2025 (Feb to Dec) vs. 2026 (YTD)',
+    closedWon: [
+      { name: 'Sefirot Foundation, Inc.', date: 'Apr 2025', amount: '$3,900' },
+      { name: 'Mavericks Hangar Bar & Grill', date: 'Aug 2025', amount: '$5,356' },
+      { name: 'Allied Exhaust Systems, Inc.', date: 'Nov 2025', amount: '$212,160' },
+      { name: 'SOCO 300 Pro-Shop LLC', date: 'Aug 2026', amount: '$4,420' }
+    ],
+    closedWonLabel: 'CLOSED WON DEALS',
+    takeaways: [
+      "Deals stall after submission: proposals to customer fell from 32 in 2025 to 9 in 2026.",
+      "Revenue is concentrated: Allied Exhaust is 94% of admin fees won; one win in 2026 ($4,420).",
+      "Current book: 190 closed lost, 4 won and 48 open, with 22 of the open deals sitting at RFP."
+    ]
+  },
+
+  marion: {
+    name: 'Marion Razz',
+    role: 'Producer, Valdosta, GA',
+    hireDate: 'October 26, 2026',
+    dataThrough: 'November 24, 2026',
+    sourceNote: 'Targets use the current weekly KPIs over 4 weeks. October counts from her 10/26 start. *November 2026 is month to date.',
+    hero: { tenure: '4 wks', tenureLabel: 'TENURE (SINCE OCT 26)', opps: 1, won: '0', avgAdmin: '$0', adminWon: '$0', closeRatio: '0%', closeRatioLabel: 'CLOSE RATIO (0 OF 1 OPPS)', wonLabel: 'CLOSED WON' },
+    months: [
+      { period: 'Oct 2026',  ia: 0, rfp: 0, sub: 0, propCust: 0, won: 0, wonFees: '', lost: 0 },
+      { period: 'Nov 2026*', ia: 1, rfp: 1, sub: 1, propCust: 0, won: 0, wonFees: '', lost: 0 },
+      { period: 'Total',     ia: 1, rfp: 1, sub: 1, propCust: 0, won: 0, wonFees: '$0', lost: 0, isTotal: true }
+    ],
+    pace: [
+      { metric: 'IAs (4)', actual: 1, target: 16, pct: '6%' },
+      { metric: 'RFPs (3)', actual: 1, target: 12, pct: '8%' },
+      { metric: 'Proposals presented (2)', actual: 0, target: 8, pct: '0%' },
+      { metric: 'Closed won (0.5)', actual: 0, target: 2, pct: '0%' }
+    ],
+    openPipeline: [
+      { name: 'BYD - Naval Architects', detail: 'Proposal to Producer, 1 employee, close 12/15/2026', amount: '$3,000' }
+    ],
+    closedWon: [],
+    closedWonLabel: 'CLOSED WON DEALS',
+    takeaways: [
+      "Early in her ramp: four weeks in and still in training, with one deal in Salesforce.",
+      "First deal is below the size floor: BYD has 1 employee; Key HR's minimum is 10 (5+ for high-wage industries).",
+      "Deal advanced by others: 4 of the 6 stage changes on her deal were made by someone else."
+    ]
+  },
+
+  michael: {
+    name: 'Michael Matthews',
+    role: 'Producer, Tampa',
+    hireDate: 'March 2026',
+    dataThrough: 'November 24, 2026',
+    sourceNote: 'Targets use the current weekly KPIs over 38 weeks. Tenure counted from March 1, 2026. *November 2026 is month to date.',
+    hero: { tenure: '8.8 mo', tenureLabel: 'TENURE (38 WEEKS)', opps: 9, won: '1', avgAdmin: '$7,564', adminWon: '$5,550', closeRatio: '11.1%', closeRatioLabel: 'CLOSE RATIO (1 OF 9 OPPS)', wonLabel: 'CLOSED WON' },
+    months: [
+      { period: 'Mar 2026',  ia: 0, rfp: 0, sub: 0, propCust: 0, won: 0, wonFees: '', lost: 0 },
+      { period: 'Apr 2026',  ia: 1, rfp: 1, sub: 1, propCust: 0, won: 0, wonFees: '', lost: 0 },
+      { period: 'May 2026',  ia: 0, rfp: 0, sub: 0, propCust: 1, won: 0, wonFees: '', lost: 0 },
+      { period: 'Jun 2026',  ia: 0, rfp: 0, sub: 0, propCust: 0, won: 1, wonFees: '$5,550', lost: 0 },
+      { period: 'Jul 2026',  ia: 5, rfp: 0, sub: 0, propCust: 0, won: 0, wonFees: '', lost: 0 },
+      { period: 'Aug 2026',  ia: 3, rfp: 0, sub: 0, propCust: 0, won: 0, wonFees: '', lost: 0 },
+      { period: 'Sep 2026',  ia: 0, rfp: 0, sub: 0, propCust: 0, won: 0, wonFees: '', lost: 0 },
+      { period: 'Oct 2026',  ia: 0, rfp: 0, sub: 0, propCust: 0, won: 0, wonFees: '', lost: 0 },
+      { period: 'Nov 2026*', ia: 0, rfp: 0, sub: 0, propCust: 0, won: 0, wonFees: '', lost: 0 },
+      { period: 'Total',     ia: 9, rfp: 1, sub: 1, propCust: 1, won: 1, wonFees: '$5,550', lost: 0, isTotal: true }
+    ],
+    pace: [
+      { metric: 'IAs (4)', actual: 9, target: 153, pct: '6%' },
+      { metric: 'RFPs (3)', actual: 1, target: 115, pct: '1%' },
+      { metric: 'Proposals presented (2)', actual: 1, target: 77, pct: '1%' },
+      { metric: 'Closed won (0.5)', actual: 1, target: 19, pct: '5%' }
+    ],
+    closedWon: [
+      { name: 'Acme CO Manufacturing Inc.', date: 'Jun 2026', amount: '$5,550' }
+    ],
+    closedWonLabel: 'CLOSED WON DEALS',
+    openPipeline: [
+      { name: 'Linsey Professional Management', detail: '75 EEs', amount: '$48,750' },
+      { name: 'Brooks DeBartolo Collegiate HS', detail: '57 EEs', amount: '$39,000' },
+      { name: 'Genesis Diversified Services', detail: '27 EEs', amount: '$17,550' },
+      { name: "Just Grillin' Inc", detail: '15 EEs', amount: '$11,250' },
+      { name: '4 more, no admin fee entered', detail: '', amount: '' }
+    ],
+    openPipelineLabel: 'OPEN PIPELINE (8 DEALS, ALL AT IA)',
+    takeaways: [
+      "Activity stopped in August: no new IAs, RFPs or submissions in September, October or November.",
+      "One deal moved past IA: Acme CO Manufacturing went from IA in April to Closed Won in June; all 8 open deals are still at IA, 6 with passed close dates.",
+      "Role change ahead: he moves to Benefits Sales Partner in 2027, measured on activity rather than revenue."
+    ]
+  }
+};
+
+function renderProductionReport(key) {
+  const r = productionReports[key];
+  if (!r) return;
+
+  // Hero stats
+  const heroHtml = `
+    <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-bottom: 24px;">
+      ${[
+        { v: r.hero.tenure, label: r.hero.tenureLabel },
+        { v: r.hero.opps, label: 'OPPORTUNITIES WORKED' },
+        { v: r.hero.won, label: r.hero.wonLabel },
+        { v: r.hero.avgAdmin, label: 'AVG ANNUAL ADMIN SOLD' },
+        { v: r.hero.adminWon, label: 'ADMIN FEES WON' },
+        { v: r.hero.closeRatio, label: r.hero.closeRatioLabel }
+      ].map(s => `
+        <div style="background: #FAFAFA; border: 1px solid var(--gray-200); padding: 16px 14px;">
+          <div style="font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--black); line-height: 1.1;">${s.v}</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray-500); margin-top: 8px;">${s.label}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  // MoM table
+  const monthTable = `
+    <div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); margin-bottom: 10px;">${key === 'alicia' ? 'Production by year, then month in 2026' : 'Month over month production'}</div>
+      <div class="table-wrap">
+        <table style="font-size: 12px;">
+          <thead>
+            <tr>
+              <th>${key === 'alicia' ? 'Period' : 'Month'}</th>
+              <th style="text-align:right;">IAs</th>
+              <th style="text-align:right;">RFPs</th>
+              <th style="text-align:right;">Submitted</th>
+              <th style="text-align:right;">Prop. to Customer</th>
+              <th style="text-align:right;">Closed Won</th>
+              <th style="text-align:right;">Won Admin Fees</th>
+              <th style="text-align:right;">Closed Lost</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${r.months.map(m => `
+              <tr ${m.isTotal ? 'style="background:#FAFAFA; font-weight:700; border-top: 2px solid var(--gray-300);"' : ''}>
+                <td class="rep-cell">${m.period}</td>
+                <td class="num-col">${m.ia}</td>
+                <td class="num-col">${m.rfp}</td>
+                <td class="num-col">${m.sub}</td>
+                <td class="num-col">${m.propCust}</td>
+                <td class="num-col">${m.won}</td>
+                <td class="num-col mono-cell">${m.wonFees}</td>
+                <td class="num-col">${m.lost}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  // Pace table
+  const paceTable = `
+    <div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); margin-bottom: 10px;">${key === 'alicia' ? '2026 Pace vs. Weekly KPI Targets' : 'Pace vs. Weekly KPI Targets'}</div>
+      <table style="font-size: 12px; width: 100%;">
+        <thead>
+          <tr>
+            <th>Metric (target/week)</th>
+            <th style="text-align:right;">Actual</th>
+            <th style="text-align:right;">Target</th>
+            <th style="text-align:right;">Pace</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${r.pace.map(p => `
+            <tr>
+              <td>${p.metric}</td>
+              <td class="num-col mono-cell">${p.actual}</td>
+              <td class="num-col mono-cell">${p.target}</td>
+              <td class="num-col mono-cell" style="${p.green ? 'color:#1F6F3D; font-weight:700;' : ''}">${p.pct}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  // YoY table (optional)
+  const yoyTable = r.yoy ? `
+    <div style="margin-top: 20px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); margin-bottom: 10px;">${r.yoyHeader || '2025 vs. 2026'}</div>
+      <table style="font-size: 12px; width: 100%;">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th style="text-align:right;">2025</th>
+            <th style="text-align:right;">2026 (YTD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${r.yoy.map(y => `
+            <tr>
+              <td>${y.metric}</td>
+              <td class="num-col mono-cell">${y.y2025}</td>
+              <td class="num-col mono-cell">${y.y2026}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  ` : '';
+
+  // Closed Won Deals
+  const cwList = r.closedWon.length ? r.closedWon.map(d => `
+    <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--gray-200); font-size: 13px;">
+      <div>${d.name}</div>
+      <div style="display: flex; gap: 20px;">
+        <div style="color: var(--gray-500); font-family: var(--font-mono); font-size: 11px;">${d.date}</div>
+        <div style="font-family: var(--font-mono); font-weight: 700; min-width: 85px; text-align: right;">${d.amount}</div>
+      </div>
+    </div>
+  `).join('') : '<div style="color: var(--gray-500); font-size: 13px; padding: 8px 0;">None yet.</div>';
+
+  // Largest Open (Brandon)
+  const largestOpenBlock = r.largestOpen ? `
+    <div style="margin-top: 20px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); margin-bottom: 10px;">${r.largestOpenLabel}</div>
+      ${r.largestOpen.map(d => `
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--gray-200); font-size: 13px;">
+          <div>${d.name}</div>
+          <div style="display: flex; gap: 20px;">
+            <div style="color: var(--gray-500); font-size: 11px;">${d.stage}</div>
+            <div style="font-family: var(--font-mono); font-weight: 700; min-width: 85px; text-align: right;">${d.amount}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  ` : '';
+
+  // Open Pipeline (Marion, Andy, Michael)
+  const openPipeBlock = r.openPipeline ? `
+    <div style="margin-top: 20px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); margin-bottom: 10px;">${r.openPipelineLabel || 'OPEN PIPELINE'}</div>
+      ${r.openPipeline.map(d => `
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--gray-200); font-size: 13px;">
+          <div>
+            <div>${d.name}</div>
+            ${d.detail ? `<div style="color: var(--gray-500); font-size: 11px; margin-top: 2px;">${d.detail}</div>` : ''}
+          </div>
+          <div style="font-family: var(--font-mono); font-weight: 700; min-width: 85px; text-align: right; align-self: center;">${d.amount}</div>
+        </div>
+      `).join('')}
+    </div>
+  ` : '';
+
+  // Key takeaways
+  const takeawaysHtml = `
+    <div style="margin-top: 24px; background: #FFF8F7; border-left: 4px solid var(--red); padding: 16px 20px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); margin-bottom: 10px;">Key Takeaways</div>
+      <ul style="list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--gray-900); line-height: 1.75;">
+        ${r.takeaways.map(t => `<li style="margin-bottom: 8px;">• ${t}</li>`).join('')}
+      </ul>
+    </div>
+  `;
+
+  // Assemble
+  document.getElementById('production-report-body').innerHTML = `
+    <div style="margin-bottom: 16px;">
+      <div style="font-family: var(--font-headline); font-size: 22px; font-weight: 700; color: var(--black); line-height: 1.2;">${r.name}</div>
+      <div style="font-size: 12px; color: var(--gray-500); margin-top: 4px;">${r.role} · Hire date ${r.hireDate} · Data through ${r.dataThrough}</div>
+    </div>
+    ${heroHtml}
+    <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: start;">
+      <div>
+        ${monthTable}
+      </div>
+      <div>
+        ${paceTable}
+        ${yoyTable}
+        <div style="margin-top: 20px;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); margin-bottom: 10px;">${r.closedWonLabel}</div>
+          ${cwList}
+        </div>
+        ${largestOpenBlock}
+        ${openPipeBlock}
+      </div>
+    </div>
+    ${takeawaysHtml}
+    <div style="margin-top: 20px; font-size: 10px; color: var(--gray-500); line-height: 1.5; font-style: italic;">
+      Source: Salesforce opportunity stage history for opportunities currently owned by ${r.name}, pulled 11/24/2026. Each stage change is counted in the month it happened, once per deal per stage. Avg annual admin sold = admin fees won divided by years since hire. ${r.sourceNote}
+    </div>
+  `;
+}
+
+// Sub-tab click handling
+document.querySelectorAll('#production-subtabs .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#production-subtabs .pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProductionReport(btn.dataset.producer);
+  });
+});
+// Initial render
+renderProductionReport('alicia');
+
 
 // ============== TABS ==============
 document.querySelectorAll('.tab').forEach(btn => {
